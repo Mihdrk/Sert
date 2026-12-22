@@ -76,6 +76,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         setContentView(rootLayout)
     }
 
+    class IconView(context: Context) : View(context) {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.DKGRAY
+        strokeWidth = 6f
+        style = Paint.Style.STROKE
+        pathEffect = DashPathEffect(floatArrayOf(25f, 25f), 0f)
+
     override fun onResume() {
         super.onResume()
         gyroscope?.let {
